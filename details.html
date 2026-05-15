@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Details | Smart Hospital Finder</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: #f8fafc;
+      color: #222;
+    }
+
+    header {
+      background-color: #0078ff;
+      color: white;
+      padding: 15px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    a.back {
+      background: white;
+      color: #0078ff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #0078ff;
+    }
+
+    .section {
+      margin-bottom: 25px;
+    }
+
+    .section h3 {
+      color: #0078ff;
+      border-left: 5px solid #0078ff;
+      padding-left: 10px;
+      margin-bottom: 10px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .info div {
+      flex: 1 1 250px;
+      background: #f1f5f9;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    .appointment {
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    .appointment button {
+      background: #0078ff;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .appointment button:hover {
+      background: #005fcc;
+    }
+
+    footer {
+      text-align: center;
+      color: #555;
+      font-size: 14px;
+      margin: 40px 0 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🏥 Smart Hospital Finder</h1>
+    <a href="find-hospital.html" class="back">← Back to Hospitals</a>
+  </header>
+
+  <main>
+    <section class="section">
+      <h2>Aditya Birla Memorial Hospital</h2>
+      <p><strong>Address:</strong> Aditya Birla Hospital Marg, Thergaon, Pune, Maharashtra 411033</p>
+      <p><strong>Contact:</strong> +91 20 3071 7500 | <strong>Ambulance:</strong> +91 80070 10000</p>
+      <p><strong>Timings:</strong> 24 Hours (Emergency), 9 AM – 8 PM (OPD)</p>
+      <p><strong>Insurance Accepted:</strong> Star Health, HDFC Ergo, LIC Health, ICICI Lombard</p>
+    </section>
+
+    <section class="section">
+      <h3>Departments</h3>
+      <ul>
+        <li>Cardiology</li>
+        <li>Neurology</li>
+        <li>Orthopedics</li>
+        <li>Pediatrics</li>
+        <li>Oncology</li>
+        <li>Gynecology</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h3>Available Tests</h3>
+      <ul>
+        <li>MRI & CT Scan</li>
+        <li>Blood Test</li>
+        <li>ECG / EEG</li>
+        <li>Ultrasound</li>
+        <li>COVID-19 Test</li>
+        <li>Thyroid & Hormone Tests</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h3>Facilities</h3>
+      <div class="info">
+        <div><strong>🛏️ Beds Available:</strong> 35</div>
+        <div><strong>🚑 Ambulance:</strong> +91 80070 10000</div>
+        <div><strong>🏬 Pharmacy:</strong> 24x7 In-House</div>
+        <div><strong>🍽️ Cafeteria:</strong> Yes</div>
+      </div>
+    </section>
+
+    <div class="appointment">
+      <a href="book-appointment.html" class="details-btn">Book Appointment</a>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 Smart Hospital Finder. All rights reserved.
+  </footer>
+
+</body>
+</html>

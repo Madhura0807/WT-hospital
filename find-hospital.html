@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Hospital Finder - Pune</title>
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+  body {
+    margin: 0;
+    background: #f5f7fa;
+    color: #333;
+    display: flex;
+  }
+
+  /* Sidebar Filters */
+  .sidebar {
+    width: 270px;
+    background: #ffffff;
+    padding: 25px 20px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.08);
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow-y: auto;
+  }
+
+  .sidebar h2 {
+    color: #003db6;
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  .filter-group {
+    margin-bottom: 18px;
+  }
+
+  .filter-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .filter-group input,
+  .filter-group select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+
+  .filter-group button {
+    background: #0077b6;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 8px;
+    transition: 0.3s;
+  }
+
+  .filter-group button:hover {
+    background: #023e8a;
+  }
+
+  /* Main Content */
+  .main-content {
+    margin-left: 270px;
+    padding: 30px;
+    width: calc(100% - 270px);
+  }
+
+  header {
+    background: #0049b6;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  header h1 {
+    font-size: 22px;
+  }
+
+  .hospital-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  .hospital-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease;
+  }
+
+  .hospital-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .hospital-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .hospital-header h3 {
+    color: #002eb6;
+    font-size: 18px;
+  }
+
+  .rating {
+    color: #a4873e;
+    font-weight: 600;
+  }
+
+  .hospital-info {
+    margin-top: 10px;
+    line-height: 1.6;
+    font-size: 14px;
+  }
+
+  .hospital-info strong {
+    color: #000;
+  }
+
+  .card-footer {
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .btn {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    font-weight: 500;
+  }
+
+  .details-btn {
+    background: #2536f0;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+  }
+
+  .book-btn {
+    background: #0056c7;
+  }
+
+  .details-btn:hover {
+    background: #0049c7;
+  }
+
+  .book-btn:hover {
+    background: #023e8a;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 40px;
+    color: #555;
+    font-size: 13px;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    body {
+      flex-direction: column;
+    }
+    .sidebar {
+      position: relative;
+      width: 100%;
+      height: auto;
+    }
+    .main-content {
+      margin-left: 0;
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>Filters</h2>
+  <div class="filter-group">
+    <label>Search by Name</label>
+    <input type="text" id="searchName" placeholder="Hospital name...">
+  </div>
+  <div class="filter-group">
+    <label>Max Distance (km)</label>
+    <select id="distance">
+      <option value="10">10 km</option>
+      <option value="5">5 km</option>
+      <option value="2">2 km</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label>Specialization</label>
+    <select id="specialization" onchange="updateTests()">
+      <option value="all">All</option>
+      <option value="Cardiology">Cardiology</option>
+      <option value="Oncology">Oncology</option>
+      <option value="Neurology">Neurology</option>
+      <option value="Orthopedics">Orthopedics</option>
+      <option value="Pediatrics">Pediatrics</option>
+      <option value="General">General</option>
+    </select>
+  </div>
+
+  <div class="filter-group" id="testGroup" style="display:none;">
+    <label>Available Tests</label>
+    <select id="tests">
+      <option>Select a specialization first</option>
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <label>Affordability</label>
+    <select id="affordability">
+      <option value="all">All</option>
+      <option value="₹">₹ Affordable</option>
+      <option value="₹₹">₹₹ Moderate</option>
+      <option value="₹₹₹">₹₹₹ Expensive</option>
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <label>Insurance (India)</label>
+    <select id="insurance">
+      <option value="all">All</option>
+      <option value="LIC Health">LIC Health</option>
+      <option value="Star Health">Star Health</option>
+      <option value="ICICI Lombard">ICICI Lombard</option>
+      <option value="HDFC Ergo">HDFC Ergo</option>
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <label>Rating (by patients)</label>
+    <select id="rating">
+      <option value="0">All</option>
+      <option value="4.0">4.0+</option>
+      <option value="4.5">4.5+</option>
+      <option value="4.8">4.8+</option>
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <button onclick="filterHospitals()">Search</button>
+    <button onclick="resetFilters()">Reset</button>
+  </div>
+</div>
+
+<div class="main-content">
+  <header>
+    <h1>Find Hospitals Near You 🏥 (Pune)</h1>
+  </header>
+
+  <div class="hospital-list" id="hospitalList"></div>
+
+  <footer>© 2025 Smart Hospital Finder | Emergency? Call 108 🚑</footer>
+</div>
+
+<script>
+  const hospitalList = document.getElementById("hospitalList");
+
+  const hospitals = [
+    { name: "Ruby Hall Clinic", specialization: "Cardiology", distance: 2.1, affordability: "₹₹₹", beds: 20, rating: 4.9, ambulance: "020-26163391", insurance: ["ICICI Lombard", "Star Health"], tests: ["ECG", "Angiogram", "Stress Test"] },
+    { name: "Sahyadri Hospital", specialization: "Neurology", distance: 3.5, affordability: "₹₹", beds: 18, rating: 4.7, ambulance: "020-67213200", insurance: ["LIC Health", "HDFC Ergo"], tests: ["MRI", "CT Scan", "EEG"] },
+    { name: "Deenanath Mangeshkar Hospital", specialization: "General", distance: 4.2, affordability: "₹₹", beds: 35, rating: 4.8, ambulance: "020-40151000", insurance: ["Star Health", "ICICI Lombard"], tests: ["Blood Test", "X-Ray"] },
+    { name: "Jehangir Hospital", specialization: "Oncology", distance: 3.0, affordability: "₹₹₹", beds: 15, rating: 4.9, ambulance: "020-66811000", insurance: ["HDFC Ergo", "LIC Health"], tests: ["Biopsy", "CT Scan"] },
+    { name: "Columbia Asia Hospital", specialization: "Orthopedics", distance: 2.8, affordability: "₹₹₹", beds: 12, rating: 4.6, ambulance: "020-67203100", insurance: ["ICICI Lombard", "Star Health"], tests: ["X-Ray", "MRI", "Bone Density Test"] },
+    { name: "Cloudnine Hospital", specialization: "Pediatrics", distance: 3.3, affordability: "₹₹₹", beds: 10, rating: 4.8, ambulance: "020-40003636", insurance: ["LIC Health", "HDFC Ergo"], tests: ["Blood Test", "X-Ray"] },
+    { name: "Inamdar Multispeciality Hospital", specialization: "General", distance: 5.0, affordability: "₹₹", beds: 25, rating: 4.4, ambulance: "020-66879999", insurance: ["Star Health", "ICICI Lombard"], tests: ["ECG", "Blood Test"] },
+    { name: "Noble Hospital", specialization: "Cardiology", distance: 3.8, affordability: "₹₹", beds: 14, rating: 4.7, ambulance: "020-66285000", insurance: ["HDFC Ergo", "Star Health"], tests: ["ECG", "Angiogram"] },
+    { name: "Aditya Birla Memorial Hospital", specialization: "Orthopedics", distance: 6.0, affordability: "₹₹₹", beds: 40, rating: 4.9, ambulance: "020-30717617", insurance: ["ICICI Lombard", "LIC Health"], tests: ["X-Ray", "Bone Density Test", "MRI"] },
+    { name: "KEM Hospital Pune", specialization: "Neurology", distance: 2.9, affordability: "₹₹", beds: 28, rating: 4.6, ambulance: "020-66037300", insurance: ["LIC Health", "Star Health"], tests: ["CT Scan", "EEG"] }
+  ];
+
+  function displayHospitals(list) {
+    hospitalList.innerHTML = "";
+    if (list.length === 0) {
+      hospitalList.innerHTML = "<p>No hospitals found matching filters.</p>";
+      return;
+    }
+
+    list.forEach(h => {
+      const card = document.createElement("div");
+      card.classList.add("hospital-card");
+      card.innerHTML = `
+        <div class="hospital-header">
+          <h3>${h.name}</h3>
+          <span class="rating">⭐ ${h.rating}</span>
+        </div>
+        <div class="hospital-info">
+          <p><strong>Specialization:</strong> ${h.specialization}</p>
+          <p><strong>Distance:</strong> ${h.distance} km</p>
+          <p><strong>Affordability:</strong> ${h.affordability}</p>
+          <p><strong>Available Beds:</strong> ${h.beds}</p>
+          <p><strong>Ambulance No:</strong> 🚑 ${h.ambulance}</p>
+          <p><strong>Insurance:</strong> ${h.insurance.join(", ")}</p>
+          <p><strong>Tests:</strong> ${h.tests.join(", ")}</p>
+        </div>
+        <div class="card-footer">
+          <a href="details.html" class="btn details-btn">View Details</a>
+          <button class="btn book-btn">Book Now</button>
+        </div>`;
+      hospitalList.appendChild(card);
+    });
+  }
+
+  function updateTests() {
+    const spec = document.getElementById("specialization").value;
+    const testGroup = document.getElementById("testGroup");
+    const testSelect = document.getElementById("tests");
+
+    const testOptions = {
+      Cardiology: ["ECG", "Angiogram", "Stress Test"],
+      Oncology: ["Biopsy", "CT Scan"],
+      Neurology: ["MRI", "CT Scan", "EEG"],
+      Orthopedics: ["X-Ray", "MRI", "Bone Density Test"],
+      Pediatrics: ["Blood Test", "X-Ray"],
+      General: ["Blood Test", "X-Ray"]
+    };
+
+    if (spec === "all") {
+      testGroup.style.display = "none";
+      return;
+    }
+
+    testGroup.style.display = "block";
+    testSelect.innerHTML = testOptions[spec].map(t => `<option>${t}</option>`).join("");
+  }
+
+  function filterHospitals() {
+    const name = document.getElementById("searchName").value.toLowerCase();
+    const distance = parseFloat(document.getElementById("distance").value);
+    const specialization = document.getElementById("specialization").value;
+    const affordability = document.getElementById("affordability").value;
+    const insurance = document.getElementById("insurance").value;
+    const rating = parseFloat(document.getElementById("rating").value);
+
+    const filtered = hospitals.filter(h =>
+      h.name.toLowerCase().includes(name) &&
+      h.distance <= distance &&
+      (specialization === "all" || h.specialization === specialization) &&
+      (affordability === "all" || h.affordability === affordability) &&
+      (insurance === "all" || h.insurance.includes(insurance)) &&
+      h.rating >= rating
+    );
+
+    displayHospitals(filtered);
+  }
+
+  function resetFilters() {
+    document.getElementById("searchName").value = "";
+    document.getElementById("distance").value = "10";
+    document.getElementById("specialization").value = "all";
+    document.getElementById("affordability").value = "all";
+    document.getElementById("insurance").value = "all";
+    document.getElementById("rating").value = "0";
+    document.getElementById("testGroup").style.display = "none";
+    displayHospitals(hospitals);
+  }
+
+  displayHospitals(hospitals);
+</script>
+</body>
+</html>
+
+    

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Admin Panel</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: Poppins, sans-serif;
+    background: #f0f4f9;
+  }
+
+  .header {
+    background: #003d99;
+    color: white;
+    padding: 18px 30px;
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  .container {
+    display: flex;
+    height: calc(100vh - 60px);
+  }
+
+  .sidebar {
+    width: 260px;
+    background: white;
+    padding: 20px;
+    border-right: 1px solid #ccc;
+  }
+
+  .sidebar h3 {
+    margin-bottom: 18px;
+    color: #003d99;
+  }
+
+  .menu-btn {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: none;
+    background: #e8eef7;
+    cursor: pointer;
+    font-size: 15px;
+    border-radius: 6px;
+    transition: 0.3s;
+  }
+  .menu-btn:hover {
+    background: #c5d7f5;
+  }
+
+  .content {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+  }
+
+  .card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    max-width: 750px;
+  }
+
+  .card h2 {
+    color: #003d99;
+    margin-bottom: 20px;
+  }
+
+  .input-group {
+    margin-bottom: 15px;
+  }
+  .input-group label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 5px;
+  }
+  .input-group input, .input-group select, .input-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+
+  .btn-save {
+    background: #003d99;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+  }
+  .btn-save:hover {
+    background: #002d73;
+  }
+
+  .switch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .toggle {
+    width: 40px;
+    height: 20px;
+    background: #ccc;
+    border-radius: 20px;
+    position: relative;
+    cursor: pointer;
+  }
+  .toggle::after {
+    content: "";
+    width: 18px;
+    height: 18px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    left: 1px;
+    top: 1px;
+    transition: 0.3s;
+  }
+  .toggle.active {
+    background: #007bff;
+  }
+  .toggle.active::after {
+    left: 21px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="header">🏥 Hospital Admin Dashboard</div>
+
+<div class="container">
+
+  <div class="sidebar">
+    <h3>Menu</h3>
+    <button class="menu-btn" onclick="showSection('dashboard')">Dashboard</button>
+    <button class="menu-btn" onclick="showSection('profile')">Hospital Profile</button>
+    <button class="menu-btn" onclick="showSection('beds')">Bed Management</button>
+    <button class="menu-btn" onclick="showSection('tests')">Tests Panel</button>
+    <button class="menu-btn" onclick="showSection('insurance')">Insurance Panel</button>
+    <button class="menu-btn" onclick="showSection('doctors')">Doctors</button>
+    <button class="menu-btn" onclick="showSection('timing')">OPD Timings</button>
+    <button class="menu-btn" onclick="showSection('amenities')">Amenities</button>
+    <button class="menu-btn" onclick="showSection('emergency')">Emergency Info</button>
+    <button class="menu-btn" onclick="showSection('rating')">Ratings</button>
+  </div>
+
+  <div class="content" id="contentArea">
+
+    <!-- Dashboard -->
+    <div class="card">
+      <h2>Welcome Admin</h2>
+      <p>Select options from the left to manage the hospital.</p>
+      <br>
+
+      <div style="display:flex; gap:20px;">
+        <div class="card" style="padding:15px; text-align:center;">
+          <h3>⭐ Rating</h3>
+          <p style="font-size:22px;">4.9</p>
+        </div>
+
+        <div class="card" style="padding:15px; text-align:center;">
+          <h3>🛏 Total Beds</h3>
+          <p style="font-size:22px;">40</p>
+        </div>
+
+        <div class="card" style="padding:15px; text-align:center;">
+          <h3>🩺 Doctors</h3>
+          <p style="font-size:22px;">12</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+function showSection(section) {
+  let html = "";
+
+  // Profile
+  if (section === "profile") {
+    html = `
+    <div class='card'>
+      <h2>Hospital Profile</h2>
+
+      <div class="input-group">
+        <label>Hospital Name</label>
+        <input type="text" placeholder="Enter hospital name">
+      </div>
+
+      <div class="input-group">
+        <label>Hospital Image</label>
+        <input type="file">
+      </div>
+
+      <div class="input-group">
+        <label>Address</label>
+        <textarea placeholder="Full address..."></textarea>
+      </div>
+
+      <div class="input-group">
+        <label>Google Maps Location Link</label>
+        <input type="text" placeholder="Paste maps link">
+      </div>
+
+      <button class="btn-save">Save Profile</button>
+    </div>`;
+  }
+
+  // Beds
+  if (section === "beds") {
+    html = `
+    <div class='card'>
+      <h2>Bed Management</h2>
+
+      <div class="input-group">
+        <label>Total Beds</label>
+        <input type="number" placeholder="e.g., 40">
+      </div>
+
+      <div class="input-group">
+        <label>Occupied Beds</label>
+        <input type="number" placeholder="e.g., 10">
+      </div>
+
+      <button class="btn-save">Update</button>
+    </div>`;
+  }
+
+  // Tests
+  if (section === "tests") {
+    html = `
+    <div class='card'>
+      <h2>Tests Panel</h2>
+      <div class="input-group">
+        <label>Enter Tests (comma separated)</label>
+        <input type="text" placeholder="ECG, MRI, X-Ray">
+      </div>
+
+      <button class="btn-save">Save Tests</button>
+    </div>`;
+  }
+
+  // Insurance
+  if (section === "insurance") {
+    html = `
+    <div class='card'>
+      <h2>Insurance Panel</h2>
+      <div class="input-group">
+        <label>Accepted Insurances</label>
+        <input type="text" placeholder="LIC Health, Star Health">
+      </div>
+      <button class="btn-save">Update Insurance</button>
+    </div>`;
+  }
+
+  // Doctors
+  if (section === "doctors") {
+    html = `
+    <div class='card'>
+      <h2>Manage Doctors</h2>
+
+      <div class="input-group">
+        <label>Doctor Name</label>
+        <input type="text" placeholder="e.g., Dr. Mehta">
+      </div>
+
+      <div class="input-group">
+        <label>Specialization</label>
+        <input type="text" placeholder="Cardiologist">
+      </div>
+
+      <div class="input-group">
+        <label>Experience (Years)</label>
+        <input type="number" placeholder="e.g., 10">
+      </div>
+
+      <button class="btn-save">Add Doctor</button>
+    </div>`;
+  }
+
+  // OPD Timing
+  if (section === "timing") {
+    html = `
+    <div class='card'>
+      <h2>OPD Timings</h2>
+
+      <div class="input-group">
+        <label>Morning Shift</label>
+        <input type="text" placeholder="9 AM - 1 PM">
+      </div>
+
+      <div class="input-group">
+        <label>Evening Shift</label>
+        <input type="text" placeholder="4 PM - 8 PM">
+      </div>
+
+      <button class="btn-save">Save Timings</button>
+    </div>`;
+  }
+
+  // Amenities
+  if (section === "amenities") {
+    html = `
+    <div class='card'>
+      <h2>Amenities</h2>
+
+      <div class="switch">
+        <div class="toggle" onclick="this.classList.toggle('active')"></div>
+        <label>ICU Available</label>
+      </div><br>
+
+      <div class="switch">
+        <div class="toggle" onclick="this.classList.toggle('active')"></div>
+        <label>24x7 Emergency</label>
+      </div><br>
+
+      <div class="switch">
+        <div class="toggle" onclick="this.classList.toggle('active')"></div>
+        <label>Pharmacy</label>
+      </div><br>
+
+      <button class="btn-save">Update Amenities</button>
+    </div>`;
+  }
+
+  // Emergency
+  if (section === "emergency") {
+    html = `
+    <div class='card'>
+      <h2>Emergency Details</h2>
+
+      <div class="input-group">
+        <label>Ambulance Number</label>
+        <input type="text" placeholder="020-1234567">
+      </div>
+
+      <div class="input-group">
+        <label>Emergency Email</label>
+        <input type="text" placeholder="emergency@hospital.com">
+      </div>
+
+      <button class="btn-save">Save Emergency Info</button>
+    </div>`;
+  }
+
+  if (section === "rating") {
+    html = `
+    <div class='card'>
+      <h2>Update Hospital Rating</h2>
+      <div class="input-group">
+        <label>Rating (1–5)</label>
+        <input type="number" min="1" max="5" placeholder="4.8">
+      </div>
+      <button class="btn-save">Save Rating</button>
+    </div>`;
+  }
+
+  document.getElementById("contentArea").innerHTML = html;
+}
+</script>
+
+</body>
+</html>

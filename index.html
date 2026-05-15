@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Hospital Finder</title>
+  <style>
+    /* Reset & base */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #f5faff;
+      color: #2c3e50;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      background: white;
+      padding: 15px 20px;
+      box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header .logo {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 22px;
+      color: #2563eb;
+    }
+
+    header nav a {
+      margin-left: 25px;
+      font-weight: 600;
+      color: #2c3e50;
+      transition: color 0.3s ease;
+    }
+
+    header nav a:hover {
+      color: #2563eb;
+    }
+
+    header .btn-get-started {
+      background: #2563eb;
+      color: white;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    header .btn-get-started:hover {
+      background: #1e40af;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+      color: white;
+      padding: 60px 20px 80px;
+      text-align: left;
+    }
+
+    .hero .container {
+      max-width: 900px;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-weight: 500;
+      font-size: 1.15rem;
+      margin-bottom: 25px;
+      opacity: 0.9;
+    }
+
+    .hero .search-bar {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero .search-bar select,
+    .hero .search-bar input {
+      padding: 12px 15px;
+      border-radius: 5px;
+      border: none;
+      font-size: 1rem;
+      flex: 1 1 250px;
+      max-width: 300px;
+    }
+
+    .hero .search-bar button {
+      background: #1e40af;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .hero .search-bar button:hover {
+      background: #153e75;
+    }
+
+    /* Stats Section */
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      max-width: 900px;
+      margin: 0 auto 60px;
+      gap: 20px;
+      text-align: center;
+      flex-wrap: wrap;
+    }
+
+    .stats .stat {
+      flex: 1 1 180px;
+      background: white;
+      border-radius: 10px;
+      padding: 20px 15px;
+      box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+      font-weight: 700;
+      color: #2563eb;
+      font-size: 1.3rem;
+      user-select: none;
+    }
+
+    .stats .stat span {
+      display: block;
+      margin-top: 5px;
+      font-weight: 400;
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    /* Challenge Section */
+    .challenge-section {
+      background: white;
+      max-width: 900px;
+      margin: 0 auto 70px;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .challenge-text {
+      flex: 1 1 350px;
+    }
+
+    .challenge-text h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: #111827;
+    }
+
+    .challenge-text p {
+      font-size: 1rem;
+      margin-bottom: 20px;
+      color: #374151;
+      line-height: 1.5;
+    }
+
+    .challenge-text ul {
+      list-style: none;
+      padding-left: 0;
+      color: #4b5563;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .challenge-text ul li {
+      margin-bottom: 12px;
+      position: relative;
+      padding-left: 22px;
+    }
+
+    .challenge-text ul li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #2563eb;
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1;
+      top: 1px;
+    }
+
+    .challenge-image {
+      flex: 1 1 350px;
+      max-width: 350px;
+    }
+
+    .challenge-image img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgb(0 0 0 / 0.12);
+    }
+
+    /* Mission Section */
+    .mission-section {
+      max-width: 900px;
+      margin: 0 auto 70px;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .mission-section h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 25px;
+      color: #111827;
+    }
+
+    .mission-cards {
+      display: flex;
+      gap: 25px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .mission-card {
+      background: white;
+      flex: 1 1 180px;
+      max-width: 200px;
+      padding: 30px 20px;
+      border-radius: 15px;
+      box-shadow: 0 3px 12px rgb(0 0 0 / 0.08);
+      color: #2563eb;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      min-height: 190px;
+    }
+
+    .mission-card svg {
+      width: 40px;
+      height: 40px;
+      fill: #2563eb;
+    }
+
+    /* Benefits Section */
+    .benefits-section {
+      max-width: 900px;
+      margin: 0 auto 70px;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .benefits-section h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 25px;
+      color: #111827;
+    }
+
+    .benefits-cards {
+      display: flex;
+      gap: 25px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .benefit-card {
+      background: white;
+      flex: 1 1 180px;
+      max-width: 250px;
+      padding: 25px 20px;
+      border-radius: 15px;
+      box-shadow: 0 3px 12px rgb(0 0 0 / 0.08);
+      color: #2563eb;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      min-height: 190px;
+    }
+
+    .benefit-card svg {
+      width: 40px;
+      height: 40px;
+      fill: #2563eb;
+    }
+
+    /* Call to Action */
+    .cta-section {
+      background: #2563eb;
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .cta-section button {
+      background: white;
+      color: #2563eb;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 25px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 1.1rem;
+      margin-top: 20px;
+      transition: background-color 0.3s ease;
+    }
+
+    .cta-section button:hover {
+      background-color: #cbd5e1;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .stats {
+        flex-direction: column;
+        align-items: center;
+      }
+      .challenge-section {
+        flex-direction: column;
+        text-align: center;
+      }
+      .challenge-text,
+      .challenge-image {
+        flex: 1 1 100%;
+      }
+      .mission-cards, .benefits-cards {
+        flex-direction: column;
+        max-width: 300px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="#2563eb" viewBox="0 0 24 24" width="28" height="28" style="margin-right: 8px;">
+        <circle cx="12" cy="12" r="10" stroke="none"/>
+        <path d="M12 6v12M6 12h12" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      Smart Hospital Finder
+    </div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="find-hospital.html">Find Hospital</a>
+      <a href="book-appointment.html">Book Appointment</a>
+      <button class="index.html">Get Started</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Find the Best Hospital Near You — Quickly and Easily</h1>
+      <p>Search, compare, and book appointments with top hospitals based on your location, budget, and medical needs. Healthcare made simple.</p>
+      <form class="search-bar" onsubmit="return false;">
+        <select aria-label="Select hospital category">
+          <option>Read Hospital</option>
+          <option>General</option>
+          <option>Specialized</option>
+          <option>Emergency</option>
+        </select>
+        <input type="text" placeholder="Search location..." aria-label="Search location" />
+        <button type="submit">Find Hospital</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      500+<span>Hospital Listed</span>
+    </div>
+    <div class="stat">
+      50K+<span>Patients Served</span>
+    </div>
+    <div class="stat">
+      1000+<span>Doctors Available</span>
+    </div>
+    <div class="stat">
+      25+<span>Cities Covered</span>
+    </div>
+  </section>
+
+  <section class="challenge-section container">
+    <div class="challenge-text">
+      <h2>The Healthcare Challenge</h2>
+      <p>Finding the right hospital during emergencies or for specialized treatment can be overwhelming. Patients struggle with:</p>
+      <ul>
+        <li>Limited information about nearby hospitals</li>
+        <li>Difficulty finding specialists in their area</li>
+        <li>Under pricing and insurance compatibility</li>
+        <li>No real-time bed availability data</li>
+        <li>Complex appointment booking processes</li>
+      </ul>
+    </div>
+    <div class="challenge-image">
+      <img src="https://img.freepik.com/premium-photo/cartoon-diverse-group-healthcare-professionals_1031776-62148.jpg" alt="Healthcare Professionals" />
+    </div>
+  </section>
+
+  <section class="mission-section">
+    <h2>Our Mission</h2>
+    <div class="mission-cards container">
+      <div class="mission-card">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        Smart Search
+        <p style="font-weight:400; font-size:0.85rem; color:#374151; margin-top: 6px;">
+          Find hospitals based on distance, specialization, and affordability with advanced filters.
+        </p>
+      </div>
+      <div class="mission-card">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-calendar" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        Easy Booking
+        <p style="font-weight:400; font-size:0.85rem; color:#374151; margin-top: 6px;">
+          Book appointments with top doctors in just a few clicks. View real-time availability.
+        </p>
+      </div>
+      <div class="mission-card">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shield" viewBox="0 0 24 24">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        Insurance Compatible
+        <p style="font-weight:400; font-size:0.85rem; color:#374151; margin-top: 6px;">
+          Filter hospitals by your insurance provider for seamless cashless treatment.
+        </p>
+      </div>
+      <div class="mission-card">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        24/7 Availability
+        <p style="font-weight:400; font-size:0.85rem; color:#374151; margin-top: 6px;">
+          Access our platform anytime to find emergency care or schedule routine checkups.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="benefits-section">
+    <h2>Key Benefits</h2>
+    <div class="benefits-cards container">
+      <div class="benefit-card">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-map-pin" viewBox="0 0 24 24">
+          <path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 1 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        Location-Based Search
+        <p style="font-weight:400; font-size:0.85rem; color:#374151; margin-top: 6px;">
+          Find hospitals within your preferred distance range with interactive maps and turn-by-turn directions.
+        </p>
+      </div>
+      <div class="benefit-card">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-star" viewBox="0 0 24 24">
+          <polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9 12 2"/>
+        </svg>
+        Verified Reviews
+        <p style="font-weight:400; font-size:0.85rem; color:#374151; margin-top: 6px">  </p>
+                Verified Reviews
+        <p style="font-weight:400; font-size:0.85rem; color:□#374151; margin-top: 6px">
+    
+          Make informed decisions with authentic patient reviews and hospital ratings based on quality of care.
+        </p>
+      </div>
+      <div class="benefit-card">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-bar-chart-2" viewBox="0 0 24 24">
+          <line x1="18" y1="20" x2="18" y2="10"/>
+          <line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+        Real-Time Data
+        <p style="font-weight:400; font-size:0.85rem; color:#374151; margin-top: 6px;">
+          Access up-to-date information on bed availability, doctor schedules, and estimated wait times.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <h2>Ready to Find Your Perfect Hospital?</h2>
+      <p>Join thousands of patients who trust us for their healthcare needs.</p>
+      <button onclick="alert('Get Started clicked!')">Get Started Now →</button>
+    </div>
+  </section>
+
+  <script>
+    // Example: Search form functionality (can be expanded)
+    const searchForm = document.querySelector('.search-bar');
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const category = searchForm.querySelector('select').value;
+      const location = searchForm.querySelector('input[type="text"]').value.trim();
+
+      if (!location) {
+        alert('Please enter a location to search.');
+        return;
+      }
+
+      alert(`Searching for ${category} hospitals near "${location}"...`);
+      // Here you would add real search logic or redirect to results page
+    });
+  function bookAppointment() {
+    alert("Your appointment is booked!");
+  }
+</script>
+
+</body>
+</html>
+
